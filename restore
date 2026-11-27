@@ -83,6 +83,12 @@ restore_config() {
     print_success "Restored $description"
 }
 
+# Restore agent instructions
+print_info "Restoring agent instructions..."
+restore_config "$BACKUP_DIR/AGENTS.md" "$HOME/.pi/agent/AGENTS.md" "Pi agent instructions"
+restore_config "$BACKUP_DIR/CLAUDE.md" "$HOME/.claude/CLAUDE.md" "Claude Code instructions"
+echo ""
+
 # Restore alacritty
 if [ -e "$BACKUP_DIR/alacritty" ]; then
     print_info "Restoring alacritty configuration..."

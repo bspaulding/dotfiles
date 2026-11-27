@@ -16,7 +16,7 @@ The install script will:
 - Create symlinks from this repo to standard config locations
 - Back up any existing configurations with timestamps to `~/.dotfiles-backup-YYYYMMDD-HHMMSS/`
 - Install vim configuration (clones separate [.vim repo](https://github.com/bspaulding/.vim))
-- Handle all configs: alacritty, fish, tmux
+- Install shared instructions for Pi and Claude Code
 
 ## Scripts
 
@@ -24,6 +24,7 @@ The install script will:
 Installs dotfiles by creating symlinks from the repo to your home directory.
 
 **What it links:**
+- `./agents/AGENTS.md` → `~/.pi/agent/AGENTS.md` and `~/.claude/CLAUDE.md`
 - `./nix/nix.conf` → `~/.config/nix/nix.conf`
 - `./alacritty/` → `~/.config/alacritty/`
 - `./fish/config.fish` → `~/.config/fish/config.fish`

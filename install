@@ -58,6 +58,11 @@ create_symlink() {
         return
     fi
     
+    if [ -L "$target" ] && [ "$(readlink "$target")" = "$source" ]; then
+        print_info "$description already linked: $target"
+        return
+    fi
+
     # Ensure parent directory exists
     local parent_dir="$(dirname "$target")"
     if [ ! -d "$parent_dir" ]; then
@@ -79,6 +84,12 @@ echo ""
 
 # Ensure we're in the dotfiles directory
 cd "$DOTFILES_DIR"
+
+# Install shared agent instructions
+print_info "Installing shared agent instructions..."
+create_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.pi/agent/AGENTS.md" "Pi agent instructions"
+create_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md" "Claude Code instructions"
+echo ""
 
 # Install alacritty config
 print_info "Installing alacritty configuration..."
