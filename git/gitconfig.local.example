@@ -1,0 +1,5 @@
+# Copy to ~/.gitconfig.local and edit. Not tracked; included last by
+# git/gitconfig, so anything here overrides the shared settings.
+[user]
+  name = Your Name
+  email = you@example.com

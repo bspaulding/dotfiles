@@ -101,6 +101,12 @@ print_info "Installing ghostty configuration..."
 create_symlink "$DOTFILES_DIR/ghostty" "$HOME/.config/ghostty" "ghostty config"
 echo ""
 
+# Install git config (gitconfig includes the delta theme from ~/.config/git)
+print_info "Installing git configuration..."
+create_symlink "$DOTFILES_DIR/git" "$HOME/.config/git" "git config directory"
+create_symlink "$DOTFILES_DIR/git/gitconfig" "$HOME/.gitconfig" "gitconfig"
+echo ""
+
 # Install nix config
 print_info "Installing nix configuration..."
 create_symlink "$DOTFILES_DIR/nix/nix.conf" "$HOME/.config/nix/nix.conf" "nix config"

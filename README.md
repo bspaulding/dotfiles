@@ -25,6 +25,8 @@ Installs dotfiles by creating symlinks from the repo to your home directory.
 
 **What it links:**
 - `./agents/AGENTS.md` → `~/.pi/agent/AGENTS.md` and `~/.claude/CLAUDE.md`
+- `./git/gitconfig` → `~/.gitconfig` (delta pager + inbedby7pm theme; per-host overrides go in untracked `~/.gitconfig.local`, see `git/gitconfig.local.example`)
+- `./git/` → `~/.config/git/`
 - `./nix/nix.conf` → `~/.config/nix/nix.conf`
 - `./alacritty/` → `~/.config/alacritty/`
 - `./fish/config.fish` → `~/.config/fish/config.fish`
